@@ -41,6 +41,7 @@
 
 Experience **Info Query Master** in action—from document ingestion and multi-agent RAG query resolution to source citations, voice input, and knowledge gap analytics.
 
+- **Video Path:** [`NexusAI_RAG_ChatBot-main/docs/demo/Info-Query-Master-Demo.mp4`](NexusAI_RAG_ChatBot-main/docs/demo/Info-Query-Master-Demo.mp4)
 - **Watch Full Demo Video:** [Info-Query-Master-Demo.mp4](https://github.com/sharathgowdaur-jpg/Development-of-AI-Based-Knowledge-Retrieval-Platform-with-Query-Resolution-System/raw/main/NexusAI_RAG_ChatBot-main/docs/demo/Info-Query-Master-Demo.mp4) *(8.3 MB, compressed web-ready MP4)*
 - **Live Application:** [https://info-workspace.vercel.app](https://info-workspace.vercel.app)
 
@@ -264,7 +265,9 @@ NexusAI_RAG_ChatBot-main/
 
 ---
 
-## Acknowledgements
+## Credits & Acknowledgements
+
+**Program Credit:** **Infosys Springboard**
 
 > This project was developed as part of the Infosys Springboard project initiative. I sincerely acknowledge Infosys Springboard for providing the learning opportunity, structured project requirements, and guidance that supported the development of this AI-powered intelligent query resolution system.
 
