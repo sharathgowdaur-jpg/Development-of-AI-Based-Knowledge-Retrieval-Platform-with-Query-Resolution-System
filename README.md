@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="frontend/app/icon.svg" alt="Info Query Master Logo" width="72" height="72" />
+<img src="NexusAI_RAG_ChatBot-main/frontend/app/icon.svg" alt="Info Query Master Logo" width="72" height="72" />
 
 # INFO QUERY MASTER
 
@@ -14,23 +14,23 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-033c20?style=for-the-badge&logo=fastapi&logoColor=34D399)](https://fastapi.tiangolo.com/)
 [![Gemini AI](https://img.shields.io/badge/Google_Gemini-3.5_Flash_Lite-0b090b?style=for-the-badge&logo=google&logoColor=A78BFA)](https://ai.google.dev/)
 [![FAISS](https://img.shields.io/badge/Vector_Store-FAISS_&_Pinecone-0b090b?style=for-the-badge&logo=python&logoColor=38BDF8)](https://github.com/facebookresearch/faiss)
-[![License](https://img.shields.io/badge/License-MIT-FBBF24?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-FBBF24?style=for-the-badge)](NexusAI_RAG_ChatBot-main/LICENSE)
 
 ---
 
 ### Quick Access
 
 [Live Demo](https://info-workspace.vercel.app) •
-[Project Overview](docs/PROJECT_OVERVIEW.md) •
-[Architecture](docs/ARCHITECTURE.md) •
+[Project Overview](NexusAI_RAG_ChatBot-main/docs/PROJECT_OVERVIEW.md) •
+[Architecture](NexusAI_RAG_ChatBot-main/docs/ARCHITECTURE.md) •
 [Features](#-features) •
 [AI Agents](#-multi-agent-system) •
-[Agile Development](docs/AGILE_DEVELOPMENT.md) •
-[Sprint Planning](docs/SPRINT_PLANNING.md) •
-[Product Backlog](docs/PRODUCT_BACKLOG.md) •
-[Testing](docs/TEST_CASES.md) •
+[Agile Development](NexusAI_RAG_ChatBot-main/docs/AGILE_DEVELOPMENT.md) •
+[Sprint Planning](NexusAI_RAG_ChatBot-main/docs/SPRINT_PLANNING.md) •
+[Product Backlog](NexusAI_RAG_ChatBot-main/docs/PRODUCT_BACKLOG.md) •
+[Testing](NexusAI_RAG_ChatBot-main/docs/TEST_CASES.md) •
 [Installation](#-installation-and-setup) •
-[Documentation](docs/)
+[Documentation](NexusAI_RAG_ChatBot-main/docs/)
 
 </div>
 
@@ -157,7 +157,7 @@ flowchart TB
 
 ## Agile Development & Sprint Progress
 
-Info Query Master follows a structured **four-milestone, eight-week proposed Agile roadmap** (eight 1-week sprints). See [AGILE_DEVELOPMENT.md](docs/AGILE_DEVELOPMENT.md), [SPRINT_PLANNING.md](docs/SPRINT_PLANNING.md), and [PRODUCT_BACKLOG.md](docs/PRODUCT_BACKLOG.md) for full details.
+Info Query Master follows a structured **four-milestone, eight-week proposed Agile roadmap** (eight 1-week sprints). See [AGILE_DEVELOPMENT.md](NexusAI_RAG_ChatBot-main/docs/AGILE_DEVELOPMENT.md), [SPRINT_PLANNING.md](NexusAI_RAG_ChatBot-main/docs/SPRINT_PLANNING.md), and [PRODUCT_BACKLOG.md](NexusAI_RAG_ChatBot-main/docs/PRODUCT_BACKLOG.md) for full details.
 
 | Milestone | Sprint | Focus | Verified Backlog Items | Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -190,7 +190,7 @@ Info Query Master follows a structured **four-milestone, eight-week proposed Agi
 
 ### 1. Backend Setup
 ```bash
-cd backend
+cd NexusAI_RAG_ChatBot-main/backend
 python -m venv .venv
 # Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
@@ -200,7 +200,7 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 ### 2. Frontend Setup
 ```bash
-cd frontend
+cd NexusAI_RAG_ChatBot-main/frontend
 npm install
 cp .env.example .env.local   # Set NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 npm run dev
@@ -257,7 +257,7 @@ GitHub: [sharathgowdaur-jpg](https://github.com/sharathgowdaur-jpg)
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE).
+This project is licensed under the MIT License — see [LICENSE](NexusAI_RAG_ChatBot-main/LICENSE).
 
 ---
 
