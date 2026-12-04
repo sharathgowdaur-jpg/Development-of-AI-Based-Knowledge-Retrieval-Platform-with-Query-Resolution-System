@@ -1,0 +1,12 @@
+Sample Organizational Remote Work & Leave Policy (Synthetic Demo)
+
+Section 1: Eligibility and Core Hours
+Full-time employees who have completed 90 days of onboarding are eligible for hybrid remote work up to 3 days per week with manager approval. Core collaboration hours are 10:00 AM to 4:00 PM local time.
+
+Section 2: Annual Leave and Sick Leave
+- Annual Paid Leave: Employees accrue 18 days of paid annual leave per calendar year (1.5 days per month).
+- Sick Leave: Up to 10 paid sick days per year; medical documentation is required for absences exceeding 3 consecutive working days.
+- Carryover Limit: A maximum of 5 unused annual leave days may be carried over into the next calendar year.
+
+Section 3: Security Requirements
+All remote connections must use the corporate VPN and multi-factor authentication (MFA). Sensitive documents must not be stored on personal unencrypted devices.

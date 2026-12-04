@@ -1,0 +1,202 @@
+"""Text extraction services for PDF, TXT, and DOCX files."""
+
+import csv
+import re
+from abc import ABC, abstractmethod
+from typing import Any, Dict, List, Tuple
+import pypdf
+import docx
+
+from models.document import DocumentPage
+
+
+def clean_text(text: str) -> str:
+    """Perform conservative text normalization without altering content."""
+    if not text:
+        return ""
+    # Normalize line endings
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    # Remove duplicate blank lines (>2 newlines reduced to 2)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    # Trim leading/trailing whitespace
+    return text.strip()
+
+
+class BaseExtractor(ABC):
+    """Abstract base class for document text extractors."""
+
+    @abstractmethod
+    def extract(
+        self, file_path: str
+    ) -> Tuple[List[DocumentPage], Dict[str, Any]]:
+        """Extract pages and metadata from the given file path."""
+        pass
+
+
+class PDFExtractor(BaseExtractor):
+    """Extractor for PDF documents using pypdf."""
+
+    def extract(
+        self, file_path: str
+    ) -> Tuple[List[DocumentPage], Dict[str, Any]]:
+        try:
+            reader = pypdf.PdfReader(file_path)
+        except Exception as e:
+            raise ValueError(f"Corrupted or invalid PDF file: {str(e)}")
+
+        pages: List[DocumentPage] = []
+        total_pages = len(reader.pages)
+
+        for i, page in enumerate(reader.pages):
+            try:
+                page_text = page.extract_text() or ""
+            except Exception:
+                page_text = ""
+            cleaned = clean_text(page_text)
+            if cleaned:
+                pages.append(DocumentPage(page_number=i + 1, text=cleaned))
+
+        if not pages:
+            raise ValueError("PDF contains no extractable text.")
+
+        metadata: Dict[str, Any] = {
+            "total_pages": total_pages,
+            "extracted_pages": len(pages),
+        }
+        return pages, metadata
+
+
+class TXTExtractor(BaseExtractor):
+    """Extractor for plain text documents."""
+
+    def extract(
+        self, file_path: str
+    ) -> Tuple[List[DocumentPage], Dict[str, Any]]:
+        try:
+            with open(file_path, "r", encoding="utf-8") as f:
+                content = f.read()
+        except UnicodeDecodeError:
+            try:
+                with open(file_path, "r", encoding="latin-1") as f:
+                    content = f.read()
+            except Exception as e:
+                raise ValueError(f"Invalid text encoding: {str(e)}")
+        except Exception as e:
+            raise ValueError(f"Error reading text file: {str(e)}")
+
+        cleaned = clean_text(content)
+        if not cleaned:
+            raise ValueError("Text file is empty or contains only whitespace.")
+
+        pages = [DocumentPage(page_number=None, text=cleaned)]
+        metadata: Dict[str, Any] = {"encoding": "utf-8"}
+        return pages, metadata
+
+
+class DOCXExtractor(BaseExtractor):
+    """Extractor for DOCX documents using python-docx."""
+
+    def extract(
+        self, file_path: str
+    ) -> Tuple[List[DocumentPage], Dict[str, Any]]:
+        try:
+            doc = docx.Document(file_path)
+        except Exception as e:
+            raise ValueError(f"Corrupted or invalid DOCX file: {str(e)}")
+
+        paragraph_texts = [p.text for p in doc.paragraphs if p.text.strip()]
+        full_text = "\n\n".join(paragraph_texts)
+        cleaned = clean_text(full_text)
+
+        if not cleaned:
+            raise ValueError("DOCX contains no extractable text.")
+
+        pages = [DocumentPage(page_number=None, text=cleaned)]
+        metadata: Dict[str, Any] = {
+            "paragraph_count": len(doc.paragraphs),
+            "table_count": len(doc.tables),
+        }
+        return pages, metadata
+
+
+class CSVExtractor(BaseExtractor):
+    """Extractor for FAQ CSV and structured tabular CSV documents."""
+
+    def extract(
+        self, file_path: str
+    ) -> Tuple[List[DocumentPage], Dict[str, Any]]:
+        try:
+            with open(file_path, "r", encoding="utf-8", newline="") as f:
+                content = f.read()
+        except UnicodeDecodeError:
+            try:
+                with open(file_path, "r", encoding="latin-1", newline="") as f:
+                    content = f.read()
+            except Exception as e:
+                raise ValueError(f"Invalid CSV encoding: {str(e)}")
+        except Exception as e:
+            raise ValueError(f"Error reading CSV file: {str(e)}")
+
+        if not content.strip():
+            raise ValueError("CSV file is empty or contains only whitespace.")
+
+        lines = content.splitlines()
+        reader = csv.reader(lines)
+        rows = [row for row in reader if any(cell.strip() for cell in row)]
+        if not rows:
+            raise ValueError("CSV file contains no extractable rows.")
+
+        headers = [h.strip() for h in rows[0]]
+        data_rows = rows[1:] if len(rows) > 1 else []
+
+        formatted_blocks: List[str] = []
+        if data_rows and any(headers):
+            for idx, row in enumerate(data_rows, start=1):
+                pairs = []
+                for col_idx, val in enumerate(row):
+                    val_clean = val.strip()
+                    if not val_clean:
+                        continue
+                    col_name = (
+                        headers[col_idx]
+                        if col_idx < len(headers) and headers[col_idx]
+                        else f"Column {col_idx + 1}"
+                    )
+                    pairs.append(f"{col_name}: {val_clean}")
+                if pairs:
+                    formatted_blocks.append(
+                        f"Entry {idx}:\n" + "\n".join(pairs)
+                    )
+        else:
+            for idx, row in enumerate(rows, start=1):
+                cells = [c.strip() for c in row if c.strip()]
+                if cells:
+                    formatted_blocks.append(
+                        f"Row {idx}: " + " | ".join(cells)
+                    )
+
+        cleaned = clean_text("\n\n".join(formatted_blocks))
+        if not cleaned:
+            raise ValueError("CSV file contains no extractable text.")
+
+        pages = [DocumentPage(page_number=None, text=cleaned)]
+        metadata: Dict[str, Any] = {
+            "row_count": len(data_rows) if data_rows else len(rows),
+            "columns": headers,
+        }
+        return pages, metadata
+
+
+def get_extractor(file_type: str) -> BaseExtractor:
+    """Factory function to get the appropriate extractor for a file type."""
+    file_type = file_type.lower().strip(".")
+    if file_type == "pdf":
+        return PDFExtractor()
+    elif file_type == "txt":
+        return TXTExtractor()
+    elif file_type in ("docx", "doc"):
+        return DOCXExtractor()
+    elif file_type == "csv":
+        return CSVExtractor()
+    else:
+        raise ValueError(f"Unsupported file type: {file_type}")

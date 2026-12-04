@@ -1,0 +1,6 @@
+Question,Answer,Category
+What is the maximum file upload size?,The backend enforces a maximum upload size of 10 MB per document.,Ingestion
+Which file formats are supported by Info Query Master?,Info Query Master supports PDF DOCX TXT and FAQ CSV files.,Ingestion
+How is the Gemini API key secured?,The GEMINI_API_KEY is stored exclusively on the backend server environment and is never exposed to the browser or NEXT_PUBLIC variables.,Security
+How does workspace isolation work?,Each browser session generates a unique X-User-ID header that scopes document listing and vector similarity search.,Architecture
+What happens when no relevant chunks are found?,If all retrieved chunks score below the 0.30 relevance threshold the system returns a groundedness fallback and logs a knowledge gap.,RAG

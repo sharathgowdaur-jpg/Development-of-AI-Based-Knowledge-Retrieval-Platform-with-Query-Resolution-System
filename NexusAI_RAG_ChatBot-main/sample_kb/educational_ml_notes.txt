@@ -1,0 +1,15 @@
+Retrieval-Augmented Generation (RAG) Study Guide
+
+1. Overview
+Retrieval-Augmented Generation (RAG) combines dense vector retrieval with Large Language Models (LLMs) to produce grounded, verifiable answers from external documents rather than relying solely on parametric model memory.
+
+2. Core Stages
+Step 1: Document Ingestion — Extract plain text from PDF, DOCX, TXT, or CSV files while preserving page numbers and source metadata.
+Step 2: Chunking — Split long documents into overlapping passages (for example, 1,000 characters with 150-character overlap) so semantic context is preserved across boundaries.
+Step 3: Embedding — Convert each chunk into a dense vector representation using an embedding model.
+Step 4: Vector Indexing — Store normalized vectors in a similarity index such as FAISS (local CPU) or Pinecone (managed cloud).
+Step 5: Grounded Synthesis — Retrieve top-K passages above a similarity threshold (such as 0.30) and instruct the LLM to cite only those passages.
+
+3. FAISS vs Pinecone
+- FAISS is ideal for local development, zero external database cost, and fast in-memory cosine similarity search via IndexFlatIP.
+- Pinecone provides managed serverless scaling, persistent cloud storage, and metadata filtering for distributed deployments.
