@@ -59,6 +59,7 @@ analytics/
 backend/analytics/
 .vercel/
 frontend/.vercel/
+Screen Recording *.mp4
 
 
 INTERVIEW_GUIDE.md

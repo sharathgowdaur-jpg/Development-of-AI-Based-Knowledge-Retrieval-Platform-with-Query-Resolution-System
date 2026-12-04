@@ -21,6 +21,7 @@
 ### Quick Access
 
 [Live Demo](https://info-workspace.vercel.app) •
+[Video Demo](#-project-demonstration) •
 [Project Overview](docs/PROJECT_OVERVIEW.md) •
 [Architecture](docs/ARCHITECTURE.md) •
 [Features](#-features) •
@@ -31,6 +32,27 @@
 [Testing](docs/TEST_CASES.md) •
 [Installation](#-installation-and-setup) •
 [Documentation](docs/)
+
+</div>
+
+---
+
+## Project Demonstration
+
+Experience **Info Query Master** in action—from document ingestion and multi-agent RAG query resolution to source citations, voice input, and knowledge gap analytics.
+
+- **Watch Full Demo Video:** [Info-Query-Master-Demo.mp4](https://github.com/sharathgowdaur-jpg/Development-of-AI-Based-Knowledge-Retrieval-Platform-with-Query-Resolution-System/raw/main/NexusAI_RAG_ChatBot-main/docs/demo/Info-Query-Master-Demo.mp4) *(8.3 MB, compressed web-ready MP4)*
+- **Live Application:** [https://info-workspace.vercel.app](https://info-workspace.vercel.app)
+
+<div align="center">
+
+[![Info Query Master Demo Thumbnail](docs/demo/demo-thumbnail.png)](https://github.com/sharathgowdaur-jpg/Development-of-AI-Based-Knowledge-Retrieval-Platform-with-Query-Resolution-System/raw/main/NexusAI_RAG_ChatBot-main/docs/demo/Info-Query-Master-Demo.mp4)
+
+*Click the thumbnail above to watch/download the full walkthrough video.*
+
+### Quick Animated Preview
+
+![Info Query Master Animated Preview](docs/demo/Info-Query-Master-Preview.gif)
 
 </div>
 
